@@ -1,0 +1,30 @@
+{
+  "name": "@salesengine/sdk",
+  "version": "0.2.0",
+  "description": "Official Node.js SDK for the SalesEngine Developer API",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "codegen": "openapi-typescript ../../openapi/v1.json -o src/generated/types.ts",
+    "build": "tsc",
+    "test": "node --experimental-vm-modules node_modules/vitest/vitest.mjs run"
+  },
+  "files": ["dist", "README.md"],
+  "keywords": ["salesengine", "sales", "api", "sdk"],
+  "license": "MIT",
+  "devDependencies": {
+    "openapi-typescript": "^7.4.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

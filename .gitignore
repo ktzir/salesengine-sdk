@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output (run `npm run build` before publish)
+dist/
+
+# Test / coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# TypeScript / tooling caches
+*.tsbuildinfo
+.vitest/
+.turbo/
+.cache/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Optional local package artifacts
+*.tgz
+.npm/
