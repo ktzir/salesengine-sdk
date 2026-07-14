@@ -1,5 +1,5 @@
 {
-  "name": "@salesengine/sdk",
+  "name": "@ktzir/salesengine-sdk",
   "version": "0.2.0",
   "description": "Official Node.js SDK for the SalesEngine Developer API",
   "type": "module",
@@ -14,11 +14,32 @@
   "scripts": {
     "codegen": "openapi-typescript ../../openapi/v1.json -o src/generated/types.ts",
     "build": "tsc",
-    "test": "node --experimental-vm-modules node_modules/vitest/vitest.mjs run"
+    "test": "node --experimental-vm-modules node_modules/vitest/vitest.mjs run",
+    "prepublishOnly": "npm test && npm run build"
   },
-  "files": ["dist", "README.md"],
-  "keywords": ["salesengine", "sales", "api", "sdk"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "salesengine",
+    "sales",
+    "api",
+    "sdk"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ktzir/salesengine-sdk.git"
+  },
+  "homepage": "https://salesengine.ktzir.com/developers",
+  "bugs": {
+    "url": "https://github.com/ktzir/salesengine-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "openapi-typescript": "^7.4.0",
     "typescript": "^5.6.0",

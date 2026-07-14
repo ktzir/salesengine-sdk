@@ -1,4 +1,4 @@
-# @salesengine/sdk
+# @ktzir/salesengine-sdk
 
 Node.js client for the [SalesEngine Developer API](https://salesengine.ktzir.com/developers).
 
@@ -9,7 +9,7 @@ Node 18+. ESM only.
 ## Install
 
 ```bash
-npm install @salesengine/sdk
+npm install @ktzir/salesengine-sdk
 ```
 
 ## First request
@@ -17,7 +17,7 @@ npm install @salesengine/sdk
 Register at the [developer portal](https://salesengine.ktzir.com/developers/register). You get one `sk_test_` key at signup (sandbox). Call the API from your server; don't ship keys to the browser.
 
 ```typescript
-import SalesEngine from "@salesengine/sdk";
+import SalesEngine from "@ktzir/salesengine-sdk";
 
 const se = new SalesEngine(process.env.SALESENGINE_API_KEY!);
 
@@ -162,7 +162,7 @@ await se.followUps.schedule({
 Non-2xx responses throw `SalesEngineError`:
 
 ```typescript
-import SalesEngine, { SalesEngineError } from "@salesengine/sdk";
+import SalesEngine, { SalesEngineError } from "@ktzir/salesengine-sdk";
 
 try {
   await se.chat.create({ message: "Hi", customer_id: "u1", context: {} });
@@ -181,7 +181,7 @@ Events are signed with HMAC-SHA256 in `X-SalesEngine-Signature`. Verify against 
 
 ```typescript
 import express from "express";
-import { constructWebhookEvent, WEBHOOK_SIGNATURE_HEADER } from "@salesengine/sdk";
+import { constructWebhookEvent, WEBHOOK_SIGNATURE_HEADER } from "@ktzir/salesengine-sdk";
 
 app.post(
   "/webhooks/salesengine",
@@ -217,7 +217,7 @@ Return `2xx` quickly. Do heavy work async on your side.
 Console routes (list keys, logs, webhooks) take a JWT from `POST /auth/login`, not an API key:
 
 ```typescript
-import { DeveloperPortal } from "@salesengine/sdk";
+import { DeveloperPortal } from "@ktzir/salesengine-sdk";
 
 const portal = new DeveloperPortal(process.env.SALESENGINE_PORTAL_JWT!);
 
